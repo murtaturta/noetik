@@ -36,7 +36,7 @@ export function Header() {
       }}
     >
       <a href="/" aria-label="Noetik home">
-        <img className="logo" src="/logo.webp" alt="NOETIK" />
+        <img className="logo" src="/logo.svg" alt="NOETIK." />
       </a>
       <div className="tagline">
         Independent
@@ -90,11 +90,11 @@ export function Header() {
               }
             }}
           >
-            Articles <span aria-hidden>⌄</span>
+            Articles
           </button>
           {expanded && (
             <div className="dropdown">
-              {sections.slice(0, 6).map((s, i) => (
+              {sections.slice(0, 7).map((s, i) => (
                 <a key={i} href={urlFor(i)}>
                   {s[1]}
                 </a>
@@ -103,14 +103,7 @@ export function Header() {
             </div>
           )}
         </div>
-        {[
-          "Reviews",
-          "Features",
-          "Live",
-          "Photography",
-          "Calendar",
-          "About",
-        ].map((x) => (
+        {["Features", "Live", "Calendar", "About"].map((x) => (
           <a
             lang={x === "About" ? "tr" : "en"}
             key={x}

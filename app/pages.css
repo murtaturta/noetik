@@ -21,11 +21,28 @@ header nav > a {
   position: relative;
 }
 .sub button {
+  position: relative;
   padding: 1em 0;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 0.25em;
+}
+.sub button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.72em;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+.sub:hover button::after,
+.sub button[aria-expanded="true"]::after,
+.sub button:focus-visible::after {
+  transform: scaleX(1);
 }
 .dropdown {
   position: absolute;
@@ -78,7 +95,8 @@ footer > a {
 .inside h1 {
   transform: none;
   width: auto;
-  line-height: 1.02;
+  line-height: 1.18;
+  padding-top: 0.08em;
   font-size: clamp(46px, 8.4vw, 180px);
   margin: 0.3em 0;
   overflow-wrap: anywhere;
@@ -360,8 +378,8 @@ figcaption {
   position: absolute;
   inset: 0;
   background: url(/ink.webp);
-  filter: brightness(5) contrast(3);
-  opacity: 0.38;
+  filter: brightness(3) contrast(1.8);
+  opacity: 0.24;
   mix-blend-mode: overlay;
   pointer-events: none;
 }
@@ -625,7 +643,11 @@ dialog.viewer {
   padding: 0;
   min-width: 48px;
   min-height: 48px;
-  font: 24px Arial;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  line-height: 1;
+  font: 24px/1 Arial, sans-serif;
   background: none;
   border: 0;
   cursor: pointer;
@@ -724,5 +746,21 @@ footer .footLinks {
 }
 .story .credit time {
   white-space: nowrap;
+}
+.spotifyDeck {
+  max-width: 100%;
+  margin: 0 0 1.5vw;
+}
+.spotifyDeck iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: #121212;
+}
+@media (max-width: 760px) {
+  .spotifyDeck {
+    margin: 0 0 5vw;
+  }
 }
 

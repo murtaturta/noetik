@@ -1,4 +1,5 @@
 import Gallery from "../../gallery";
+import SpotifyEmbed from "../../spotify-embed";
 import { notFound } from "next/navigation";
 import { clean, sections, info, titleLang } from "../../stories";
 import { Search } from "../../site";
@@ -210,6 +211,7 @@ export default async function Page(props: Props) {
         <article className="story">
           <div className="spread">
             <div>
+              <SpotifyEmbed url={s.spotify} />
               <a className="rubric" href={"/" + sections[s.section][0]}>
                 {s.sample ? "Demo · " : ""}
                 {s.tag} ↗
@@ -367,7 +369,7 @@ export default async function Page(props: Props) {
         (items.length ? (
           <div className="albums">
             {items.map((s, n) => (
-              <a key={s.url} href={s.url + (s.photos.length ? "#gallery" : "")}>
+              <a key={s.url} href={s.url}>
                 <img
                   src={s.image}
                   alt={s.alt}

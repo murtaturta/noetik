@@ -1,3 +1,134 @@
+.homepage .heroCounter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35vw;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.8vw;
+}
+.homepage .heroCounter span {
+  font-size: 1.5vw;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.homepage .heroCounter i {
+  display: block;
+  width: 1.8vw;
+  height: 2px;
+  background: var(--red);
+}
+.homepage .heroCounter small {
+  font-size: 0.95vw;
+  font-weight: 600;
+  color: #6f6860;
+  line-height: 1;
+  margin: 0;
+}
+.homepage .slideDots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45vw;
+  margin-bottom: auto;
+  width: 100%;
+  align-items: center;
+}
+.homepage .slideDots button {
+  width: 1.6vw;
+  height: 3px;
+  background: #c7beb4;
+  padding: 0;
+  transition:
+    background-color 0.2s,
+    width 0.2s;
+}
+.homepage .slideDots button.active,
+.homepage .slideDots button:hover {
+  background: var(--red);
+  width: 2.6vw;
+}
+.homepage aside > div:after {
+  display: none;
+}
+.homepage .nextHero {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #141210;
+  height: 100%;
+}
+.homepage .nextHero .cover {
+  height: 100%;
+}
+.homepage .nextHero .cover img {
+  opacity: 0.72;
+  transition:
+    transform 0.45s ease,
+    opacity 0.3s ease;
+}
+.homepage .nextHero:hover .cover img {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+.homepage .nextHeroMeta {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.4vw 1vw 1vw;
+  background: linear-gradient(transparent, #090807d9 65%);
+  color: #fff8ef;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3vw;
+  text-transform: uppercase;
+}
+.homepage .nextHeroMeta small {
+  font: 600 0.9vw/1 var(--label);
+  letter-spacing: 0.1em;
+  color: #ff7a6b;
+  margin: 0;
+}
+.homepage .nextHeroMeta strong {
+  position: static;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: 400 1.35vw/1.05 var(--title);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  .homepage .heroCounter span {
+    font-size: 4vw;
+  }
+  .homepage .heroCounter i {
+    width: 4.5vw;
+  }
+  .homepage .heroCounter small {
+    font-size: 2.8vw;
+  }
+  .homepage .slideDots {
+    gap: 1.4vw;
+  }
+  .homepage .slideDots button {
+    width: 4vw;
+    height: 3px;
+  }
+  .homepage .slideDots button.active {
+    width: 6vw;
+  }
+  .homepage .nextHeroMeta {
+    padding: 3vw 2vw 2vw;
+  }
+  .homepage .nextHeroMeta small {
+    font-size: 2.4vw;
+  }
+  .homepage .nextHeroMeta strong {
+    font-size: 3.4vw;
+    -webkit-line-clamp: 2;
+  }
+}
 .homepage .noHero {
   width: auto;
   margin-left: 4vw;

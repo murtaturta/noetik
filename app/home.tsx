@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { clean, sections, titleLang, urlFor } from "./stories";
 import { topics, type Slots, type Block } from "./placement";
 import "./homepage.css";
@@ -30,13 +30,7 @@ function Deck({ items, label }: { items: Story[]; label: string }) {
   return (
     <section className="cards" aria-label={label}>
       {items.map((s) => (
-        <a
-          key={s.slug}
-          href={
-            s.url +
-            (label === "Photography" && s.photos.length ? "#gallery" : "")
-          }
-        >
+        <a key={s.slug} href={s.url}>
           <div className="photo">
             <Cover s={s} />
             <strong>{s.tag}</strong>
@@ -51,6 +45,7 @@ function Deck({ items, label }: { items: Story[]; label: string }) {
 }
 export default function Home({ slots }: { slots: Slots }) {
   const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [topic, setTopic] = useState("All");
   const {
     heroes,
@@ -65,7 +60,17 @@ export default function Home({ slots }: { slots: Slots }) {
   } = slots;
   const count = heroes.length;
   const hero = heroes[slide] || heroes[0];
+  const nextHero = count > 1 ? heroes[(slide + 1) % count] : undefined;
   const feed = feeds[topics.indexOf(topic)];
+  useEffect(() => {
+    if (count <= 1 || paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(
+      () => setSlide((prev) => (prev + 1) % count),
+      8000,
+    );
+    return () => window.clearInterval(id);
+  }, [count, paused, slide]);
   function block(name: Block) {
     switch (name) {
       case "Latest":
@@ -158,16 +163,43 @@ export default function Home({ slots }: { slots: Slots }) {
       {hero ? (
         <>
           {" "}
-          <section className="hero" aria-label="Featured stories">
+          <section
+            className="hero"
+            aria-label="Featured stories"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocusCapture={() => setPaused(true)}
+            onBlurCapture={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+                setPaused(false);
+            }}
+          >
             <aside>
-              <div>
-                0{slide + 1}
-                <br />/<br />0{count}
+              <div className="heroCounter" aria-label={`Slide ${slide + 1} of ${count}`}>
+                <span>0{slide + 1}</span>
+                <i aria-hidden />
+                <small>0{count}</small>
               </div>
+              {count > 1 && (
+                <div className="slideDots" role="tablist" aria-label="Choose featured story">
+                  {heroes.map((h, i) => (
+                    <button
+                      key={h.slug}
+                      type="button"
+                      role="tab"
+                      aria-selected={i === slide}
+                      aria-label={`Slide ${i + 1}: ${clean(h.title)}`}
+                      className={i === slide ? "active" : ""}
+                      onClick={() => setSlide(i)}
+                    />
+                  ))}
+                </div>
+              )}
               {count > 1 &&
                 [-1, 1].map((d) => (
                   <button
                     key={d}
+                    type="button"
                     aria-label={d === 1 ? "Next story" : "Previous story"}
                     onClick={() => setSlide((slide + d + count) % count)}
                   >
@@ -199,7 +231,21 @@ export default function Home({ slots }: { slots: Slots }) {
                 Read more <Arrow />
               </a>
             </article>
-            <img className="flower" alt="" src="/flower.webp" />
+            {nextHero ? (
+              <a
+                className="nextHero"
+                href={nextHero.url}
+                aria-label={`Next story: ${clean(nextHero.title)}`}
+              >
+                <Cover s={nextHero} />
+                <span className="nextHeroMeta">
+                  <small>Next</small>
+                  <strong>{clean(nextHero.title)}</strong>
+                </span>
+              </a>
+            ) : (
+              <img className="flower" alt="" src="/flower.webp" />
+            )}
           </section>
         </>
       ) : (

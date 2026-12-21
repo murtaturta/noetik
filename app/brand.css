@@ -6,7 +6,3 @@
   --body: "DM Sans Variable", Arial, sans-serif;
   --title: Anton, Impact, sans-serif;
 }
-
-img[src="/logo.webp"] {
-  clip-path: polygon(0 0, 100% 0, 100% 65%, 87% 65%, 87% 100%, 0 100%);
-}

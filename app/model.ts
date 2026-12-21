@@ -6,6 +6,7 @@ export type Story = {
   genre?: string;
   location?: string;
   tags?: string;
+  spotify?: string;
   priority?: number;
   views?: number;
   kind: string;

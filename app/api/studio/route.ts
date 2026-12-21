@@ -1,4 +1,5 @@
 import { parsePlacement } from "../../placement";
+import { parseSpotify } from "../../spotify";
 import { slugify } from "../../snippet";
 import {
   authKey,
@@ -463,6 +464,12 @@ export async function POST(req: Request) {
     if (action === "Schedule" && (!Number.isFinite(due) || due <= Date.now()))
       return error("Pick a future date and time.");
     const stamp = new Date(due || Date.now()).toISOString();
+    const rawSpotify = val("spotify").trim();
+    const parsedSpotify = rawSpotify ? parseSpotify(rawSpotify) : null;
+    if (rawSpotify && !parsedSpotify)
+      return error(
+        "Enter a valid Spotify track, album, playlist or episode link.",
+      );
     const s: Story = {
       ...prev,
       seoTitle: val("seoTitle").trim().slice(0, 180),
@@ -471,6 +478,7 @@ export async function POST(req: Request) {
       genre: val("genre").trim().slice(0, 120),
       location: val("location").trim().slice(0, 120),
       tags: val("tags").trim().slice(0, 400),
+      spotify: parsedSpotify ? parsedSpotify.canonicalUrl : "",
       priority: editor
         ? Math.max(0, Math.min(100, Number(val("priority")) || 0))
         : prev.priority || 0,

@@ -1,63 +1,210 @@
-# Noetik Studio 4.2
+# noetik.
 
-## Yerel test hesabı
+Independent music & culture digital magazine and local-first editorial Studio — built with **Next.js 16.5**, **React 19**, **Node’s built-in `node:sqlite`** (WAL mode), and **Sharp**.
 
-Eski sunucuyu Control+C ile durdur. ZIP dosyasını Desktop/mag içine aç. Terminalde aşağıdaki iki satırı çalıştır.
+- **Repository:** https://github.com/murtaturta/noetik
+- **Local Magazine:** http://127.0.0.1:3000/
+- **Local Studio (CMS):** http://127.0.0.1:3000/studio
+
+---
+
+## 1. Quick Start for macOS (Terminal)
+
+### Prerequisites
+1. **Node.js 22.13+ or 24+** (includes built-in `node:sqlite`). Check in Terminal:
+   ```bash
+   node -v
+   ```
+   If not installed (or older than `22.13`), install Node.js 24 LTS from https://nodejs.org/en/download or with Homebrew:
+   ```bash
+   brew install node@24
+   ```
+2. **Git** (comes with Xcode Command Line Tools — run `git --version`; macOS will prompt to install if missing).
+
+### First-time setup (clone from GitHub)
+Open **Terminal** and run:
+```bash
+cd ~/Desktop
+git clone https://github.com/murtaturta/noetik.git
+cd noetik
+```
+
+### Option A — Run in Isolated Demo Mode (recommended for testing)
+Demo mode creates an isolated SQLite database at `.noetik/test42.sqlite` pre-seeded with 29 sample articles, 5 standalone galleries, 9 demo concerts, 3 sample Spotify embeds, and a local demo admin account.
 
 ```bash
-cd ~/Desktop/mag/noetik-phase4.2
+cd ~/Desktop/noetik
 bash demo.sh
 ```
 
-[Studio](http://localhost:3000/studio) için **test@noetik.test** ve **Studio-42-Local!** kullan. Demo hesabı yönetici yetkili ve yalnızca ayrı test veritabanında geçerli. Kişisel veri veya özel içerik ekleme. Demo içeriği .noetik/test42.sqlite içinde kalır. Test hesabını herkese açık bir sunucuda kullanma.
+- Open the **Magazine**: http://127.0.0.1:3000/
+- Open **Studio**: http://127.0.0.1:3000/studio
+- **Demo login:** `test@noetik.test` / `Studio-42-Local!`
+- **Stop the server:** Press `Control + C` in Terminal.
 
-Normal çalışmaya dönmek için Control+C ile durdurup `bash start.sh` çalıştır. Önceki hesabı ve yazıları taşımak istiyorsan normal sürümü ilk kez açmadan önce `bash restore.sh` çalıştır. Bu işlem önceki klasörün adının noetik-phase4.1 olduğunu varsayar. Normal veritabanı ve yedekler demo hesabından ayrıdır. Eski hesabın parolası değişmez.
+> **Important:** Stay on `http://127.0.0.1:3000` (don’t mix `localhost` and `127.0.0.1`, as Studio’s origin check and session cookie are host-bound). Never add personal/private data to the demo DB or expose the demo password on a public server.
 
-## Run the regular version on your Mac
-
-1. Stop the previous server in Terminal with Control+C. Keep the previous project folder.
-2. Unzip this version into its own folder in Desktop/mag.
-3. Open Terminal and run
+### Option B — Run the Regular Editorial Version
+Uses `.noetik/editorial.sqlite` (separate from demo). On first run, visit http://127.0.0.1:3000/studio to create the first Admin account.
 
 ```bash
-cd ~/Desktop/mag/noetik-phase4.2
+cd ~/Desktop/noetik
 bash start.sh
 ```
 
-**Optional migration before the first start.** To bring over the accounts, uploads and posts from a sibling folder named noetik-phase4.1, run `bash restore.sh` from the new folder **before** `bash start.sh`. Stop the previous server first. You can also supply a trusted database or backup path as the first argument. The script refuses to replace an existing database. It drops sessions and unused invitations in the copy. Sign in again with your existing password. For a clean test, skip migration.
+*(Optional migration from an older `noetik-phase4.1` sibling folder: stop the old server and run `bash restore.sh` **before** running `bash start.sh` for the first time.)*
 
-Use Node.js 22.13+ or 24. The first run needs internet to install packages. Keep Terminal open. Visit [Studio](http://127.0.0.1:3000/studio) and open [the magazine](http://127.0.0.1:3000/) separately. Stop with Control+C.
+---
 
-## Try the editorial workflow
+## 2. Quick Start for Windows (PowerShell)
 
-- Create the first admin account. Choose a display name, a test email like editor@noetik.test and a unique password of at least 12 characters. Keep the password handy. Local testing has no email or password recovery.
-- In Team, invite a Writer using another address like writer@noetik.test. Copy the single-use code. Open Studio in a private window on the same Mac, select **I have an invitation** and use that address and code within seven days. No email is sent.
-- Each person can edit their display name, bio and picture in Settings. Admins manage invitations, roles and access. Active members can appear on the local magazine. Admins can hide the sample stories in Settings.
-- As the writer, choose **New content** and **Live review**. Add a headline, summary, body, cover, description and photographer. Add gallery photos, describe each and drag or use arrows to reorder. You can also create a standalone gallery. A guest byline or external credit can be entered without creating an account.
-- Wait for **Draft saved** before navigating away. Ordinary titled drafts autosave after a short pause. Use manual controls for work in review or scheduled. Preview inside Studio, then submit for review.
-- Back in the admin window, refresh and open **Review queue**. Editors and admins can return work, publish locally or schedule it. Scheduled content updates on a request after the due time. Check Articles and Photography for the same published review with its gallery.
-- Use Editorial calendar for publication planning and Concerts for reader-facing dates.
+`demo.sh` and `start.sh` are macOS/Linux bash scripts. On Windows PowerShell:
 
-## Photos and storage
+```powershell
+cd "$HOME\Desktop\noetik"
+$env:NEXT_TELEMETRY_DISABLED = "1"
+npm ci --include=dev --no-fund --no-audit
 
-Upload JPEG, PNG or WebP up to 20 MB each, with up to 24 gallery images plus a cover. The local database stores your originals and resized WebP copies for display. Homepage treatments leave the original intact.
+# Isolated demo mode
+Remove-Item Env:NOETIK_SITE_URL -ErrorAction SilentlyContinue
+$env:NOETIK_LOCAL_DEMO = "yes"
+$env:NOETIK_TEST_PASSWORD = "Studio-42-Local!"
+npm run dev
+```
 
-A clean install starts a new local database. Keep the whole folder, including the hidden .noetik/editorial.sqlite file. From this folder run `bash backup.sh` to save a dated copy under .noetik/backups. Backups exclude sessions and invitation codes. Keep a private copy outside the project too.
+For the regular editorial database on Windows, omit `NOETIK_LOCAL_DEMO` and `NOETIK_TEST_PASSWORD` and run `npm run dev`.
 
-## Phase 4.2
+---
 
-Photography and in-story galleries now use three equal columns on desktop and mobile. Open any tile for the full image. Swipe, use the arrow keys or tap the arrows. Escape closes the viewer. Common credits appear once and individual credits stay with the image. Hakkında links to Team, copyright, künye and editorial principles. İletişim remains directly accessible. KVKK links to the cookie notice.
+## 3. Collaborator Git Workflow (macOS Terminal)
 
-## Phase 4
+Always pull the latest changes before starting work, and **never** commit `.noetik/` (it is gitignored).
 
-- Admins and editors can open **Homepage**. Select a featured story, then change its display headline and cover treatment without changing the article. Publish homepage applies it locally. The preview shows the planned selection. Columns, the latest Venue Spotlight and the concert calendar have permanent slots. Cover selection can use freshness, editorial priority and seven-day views. Latest and Photography have limits. Trending stays hidden until there are eligible views. The archive uses 10 stories per page.
-- A clean installation contains 29 example articles including 3 reviews with galleries, 5 more standalone galleries, and 9 demo dates. These test layouts use the existing concept images. They are not news or licensed event coverage. In Settings, hide samples first or remove all with confirmation. Removal includes changes to samples. Use **New content** for real stories.
-- **Search & sharing** shows advisory checks and editable previews. Add artist, genre, venue, location and tags. Suggested links appear when related published pieces exist. The article URL locks after publication. Duplicate slugs receive a suffix. The public site includes metadata, structured data, robots rules and a sitemap. Local indexing is disabled and the sitemap remains empty until an HTTPS NOETIK_SITE_URL is set. A future host can supply NOETIK_GOOGLE_VERIFICATION with the Search Console HTML tag token. Verify ownership manually after deployment. Search engines choose the final snippets.
-- **Integrations** has an optional local counter. It starts off. Once enabled, use Cookie preferences at the foot of the reader site to opt in. Test on a real post you created. Samples are excluded. Performance shows article loads, including reloads, from consenting browsers during the last seven UTC dates. Turning the feature off clears active counts. Backups may retain previous data. External dashboards remain shortcuts. No AI calls, Google Analytics scripts or paid services.
-- Changed or withdrawn published non-sample stories are copied into the local editions table. This helps with revision history. It is not an immutable legal archive. Keep independent backups of data, static assets and source. Restore into a new unstarted copy with `bash restore.sh "/absolute/path/to/backup.sqlite"`.
+### Get the latest changes from `main`
+```bash
+cd ~/Desktop/noetik
+git checkout main
+git pull origin main
+```
 
-## Before a public launch
+### Make changes on a branch (recommended)
+```bash
+# 1. Create a short descriptive branch
+git checkout -b fix/my-change
 
-This build runs locally. No services are provisioned. Read SECURITY.md and LEGAL.md before hosting, including the Turkish press status question. Update the draft notices in app/stories.ts after confirming ownership, hosting, processing, consent and retention details. Remove samples and check usage rights. Test without demo material before indexing.
+# 2. Check TypeScript types before committing
+npm run check
 
-The simplest infrastructure for this version is one Node process with a persistent private disk for SQLite and photos, TLS, separate encrypted backups and restore drills. Avoid ephemeral storage. For multiple servers migrate the database and media to shared persistent services first. Decide on provider, data region and costs before any deployment. The Studio origin guard currently permits local HTTP only. Public hosting requires a reviewed HTTPS configuration, secured owner setup, account recovery, abuse controls and another security review. Never publish the hidden .noetik folder.
+# 3. Review what changed
+git status
+git diff
+
+# 4. Stage, commit, and push your branch
+git add -A
+git commit -m "feat: describe your change"
+git push -u origin fix/my-change
+```
+Then open a Pull Request on https://github.com/murtaturta/noetik (or push directly to `main` if agreed).
+
+### Useful Mac Terminal troubleshooting
+```bash
+# If dependencies changed after git pull:
+npm ci --include=dev --no-fund --no-audit
+
+# If port 3000 is already in use:
+lsof -ti:3000 | xargs kill -9
+
+# Reset ONLY the demo database to a clean state:
+rm -f .noetik/test42.sqlite*
+```
+
+---
+
+## 4. Editorial Workflow in Studio (`/studio`)
+
+- **Roles & Invitations:** Admins invite Editors or Writers in **Team** (generates a single-use 7-day code; no email is sent). Contributors join via **I have an invitation** on `/studio`.
+- **Creating Content:** Choose **New content** → `Article`, `Live review`, or `Photo gallery`.
+  - **Autosave:** Titled drafts autosave after a short pause; wait for **Draft saved** before leaving.
+  - **Cover & Treatments:** Upload JPEG, PNG, or WebP (up to 20 MB each; Sharp generates EXIF-stripped WebP display copies while keeping originals in SQLite). Choose `Original`, `Monochrome`, `Red duotone`, or `Custom tint` (+ optional `Grain`).
+  - **Spotify Embed (optional):** Paste any `open.spotify.com` track, album, playlist, or episode URL (or `spotify:...` URI) under **Credits & filing → Spotify link (optional)**. Renders as a `152px` dark (`theme=0`) compact preview player at the top-left of the article hero spread (`352px` for albums/playlists).
+  - **Galleries:** Up to 24 gallery images per post, rendered as a 3-column grid with a keyboard/touch lightbox viewer (`←`, `→`, `Escape`, swipe).
+- **Review & Publishing:** Writers submit to **Review queue**; Editors/Admins can request changes, schedule a future publish time, or publish locally.
+- **Homepage Curation:** Editors/Admins open **Homepage** to pick the Featured banner, override cover rotation / ranking weights (freshness, weekly views, priority), pin Latest slots, and reorder or hide homepage blocks.
+- **Demo Content:** In **Settings**, Admins can hide samples or permanently purge all sample stories/concerts without affecting real posts.
+
+---
+
+## 5. Project Structure
+
+```text
+noetik/
+├── app/
+│   ├── (mag)/
+│   │   ├── [...path]/page.tsx   # Articles, sections, photography, calendar, authors, topics, legal pages
+│   │   ├── layout.tsx           # Magazine Header + Footer wrapper
+│   │   └── page.tsx             # Homepage route
+│   ├── api/
+│   │   ├── read/route.ts        # Opt-in first-party 7-day view counter
+│   │   └── studio/
+│   │       ├── guards.ts        # Loopback host/origin checks, form & rate limits, image magic bytes
+│   │       └── route.ts         # Studio POST API (auth, invites, uploads, posts, concerts, settings)
+│   ├── studio/
+│   │   ├── editor.tsx           # Article/gallery editor + Cover + Credits & Spotify + Search Assistant
+│   │   ├── manager.tsx          # Homepage curation & live lineup preview
+│   │   ├── search-assistant.tsx # SEO/social previews & related-link suggestions
+│   │   └── studio.tsx           # Studio shell, dashboard, review queue, media, concerts, team, settings
+│   ├── db.ts                    # SQLite schema (WAL mode), seed data, queries, edition archive trigger
+│   ├── home.tsx                 # Homepage hero showreel (8s auto-advance + next-story slot) & blocks
+│   ├── gallery.tsx              # 3-column contact sheet + accessible lightbox viewer
+│   ├── site.tsx                 # Header (NOETIK. SVG wordmark, hover Articles menu), Footer, Search
+│   ├── spotify.ts               # Strict Spotify URL/URI parser & embed URL builder
+│   ├── spotify-embed.tsx        # Compact dark Spotify embed component
+│   ├── placement.ts             # Homepage slot & scoring engine
+│   ├── model.ts                 # TypeScript types & defaults
+│   ├── stories.ts               # Base sample stories, sections, legal templates, Turkish titleLang helper
+│   ├── demo.ts                  # Extended sample stories & demo concerts
+│   └── *.css                    # Brand tokens (brand.css), global, homepage, inner pages, Studio styles
+├── public/
+│   ├── logo.svg                 # Crisp vector NOETIK. wordmark
+│   └── *.webp                   # Paper/ink textures and concept sample artwork
+├── demo.sh / start.sh           # macOS/Linux startup scripts
+├── backup.sh / restore.sh       # Local SQLite backup & restore scripts
+├── SECURITY.md                  # Local safeguards & pre-launch security checklist
+├── LEGAL.md                     # Türkiye press law (5187), KVKK & copyright launch checklist
+└── TESTING.md                   # Local acceptance checks
+```
+
+---
+
+## 6. Backups & Restore (macOS/Linux)
+
+Keep `.noetik/editorial.sqlite` private and backed up outside the repo:
+
+```bash
+# Create a dated backup under .noetik/backups/ (excludes sessions & invite codes)
+bash backup.sh
+
+# Restore into a fresh, unstarted copy of the repo (refuses to overwrite an existing DB)
+bash restore.sh "/absolute/path/to/backup.sqlite"
+```
+
+---
+
+## 7. Scripts & Verification
+
+```bash
+npm run dev     # Start Next.js dev server on 127.0.0.1:3000
+npm run check   # TypeScript type check (tsc --noEmit)
+npm run build   # Production build
+npm run start   # Run production build on 127.0.0.1:3000
+```
+
+---
+
+## 8. Before Public Launch
+
+This build is currently configured for **local development**. Before deploying publicly:
+1. Read [SECURITY.md](SECURITY.md) — update `app/api/studio/guards.ts` for HTTPS/proxy origins, enable `Secure` cookies, add account recovery/MFA, and disable first-run public setup.
+2. Read [LEGAL.md](LEGAL.md) — verify Turkish press status (5187), update the draft notices in `app/stories.ts` (Künye, İletişim, KVKK, Cookies — including Spotify embed disclosure), and remove all demo content.
+3. Set `NOETIK_SITE_URL` (HTTPS) only when ready for indexing (`robots.ts` and `sitemap.ts` stay closed until set).
+4. Host on a persistent private disk (or migrate SQLite + media BLOBs to shared persistent storage) with encrypted backups. Never publish `.noetik/`.

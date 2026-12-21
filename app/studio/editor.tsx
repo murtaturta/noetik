@@ -438,15 +438,22 @@ export default function Editor({
                 <Cover s={s} />
               </div>
             </div>
-            <label>
-              Upload cover
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={(e) => upload(Array.from(e.target.files || []), true)}
-              />
-            </label>
-            <button onClick={() => choose("cover")}>Choose from library</button>
+            <div className="coverActions">
+              <label className="fileBtn">
+                Upload cover
+                <input
+                  type="file"
+                  className="srOnlyFile"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(e) =>
+                    upload(Array.from(e.target.files || []), true)
+                  }
+                />
+              </label>
+              <button type="button" onClick={() => choose("cover")}>
+                Choose from library
+              </button>
+            </div>
             <label>
               Cover description
               <input
@@ -466,12 +473,18 @@ export default function Editor({
               </select>
             </label>
             {s.effect === "Custom tint" && (
-              <input
-                type="color"
-                aria-label="Custom colour"
-                value={s.color}
-                onChange={(e) => patch({ color: e.target.value })}
-              />
+              <label>
+                Tint colour
+                <div className="colorRow">
+                  <input
+                    type="color"
+                    aria-label="Custom colour"
+                    value={s.color}
+                    onChange={(e) => patch({ color: e.target.value })}
+                  />
+                  <code>{s.color.toUpperCase()}</code>
+                </div>
+              </label>
             )}
             <label>
               <input
@@ -544,6 +557,15 @@ export default function Editor({
                   <option key={v}>{v}</option>
                 ))}
               </select>
+            </label>
+            <label>
+              Spotify link (optional)
+              <input
+                type="url"
+                value={s.spotify || ""}
+                placeholder="https://open.spotify.com/track/..."
+                onChange={(e) => patch({ spotify: e.target.value })}
+              />
             </label>
             {manager && (
               <>

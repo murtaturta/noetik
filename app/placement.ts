@@ -116,11 +116,7 @@ export function arrange(
         .map((slug) => take(articles.find((s) => s.slug === slug && free(s))))
     : [];
   const banner = enabled("Feature")
-    ? feature ||
-      take(
-        articles.find((s) => s.slug === "h3nce" && s.sample && free(s)) ||
-          articles.find((s) => s.section === 2 && free(s)),
-      )
+    ? feature || take(articles.find((s) => s.section === 2 && free(s)))
     : undefined;
   const columns = [4, 1, 5].map((section) =>
     articles.find((s) => s.section === section && free(s)),

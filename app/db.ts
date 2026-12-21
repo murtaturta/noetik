@@ -28,6 +28,11 @@ import { blank, Story, Entry, Member, Gig } from "./model";
 export const testMode =
   process.env.NOETIK_LOCAL_DEMO === "yes" && !process.env.NOETIK_SITE_URL;
 export const sessionName = testMode ? "studioDemo42" : "studio31";
+const sampleSpotify: Record<string, string> = {
+  "radiohead-creep": "https://open.spotify.com/track/6b2oQwSGFkzsMtQruIWm2p",
+  "slowdive-paris": "https://open.spotify.com/track/38ZKbVHXf2HcJ0KyIc92FW",
+  "three-songs": "https://open.spotify.com/track/2fuPt7hvDeEv8JmcyxwQEu",
+};
 function demoCredits(s: Story): Story {
   if (!s.sample) return s;
   const number = Array.from(s.slug).reduce(
@@ -38,6 +43,7 @@ function demoCredits(s: Story): Story {
     !v || /^Noetik (· illustrative demo artwork|concept artwork)$/i.test(v);
   return {
     ...s,
+    spotify: s.spotify || sampleSpotify[s.slug] || "",
     external: s.external || (s.author ? "" : "Writer" + (1 + (number % 6))),
     credit:
       !s.photographer && isPlaceholder(s.credit)

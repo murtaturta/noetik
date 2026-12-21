@@ -188,7 +188,7 @@ export default function Studio({
     return (
       <main className="studio auth">
         <div className="poster">
-          <img src="/logo.webp" alt="Noetik" />
+          <img src="/logo.svg" alt="NOETIK." />
         </div>
         <form
           onSubmit={(e) =>
