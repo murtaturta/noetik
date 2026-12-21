@@ -1,0 +1,12 @@
+:root {
+  --paper: #ede4dc url(/paper.webp);
+  --ink: #090807;
+  --red: #b8231c;
+  --label: "Barlow Condensed", sans-serif;
+  --body: "DM Sans Variable", Arial, sans-serif;
+  --title: Anton, Impact, sans-serif;
+}
+
+img[src="/logo.webp"] {
+  clip-path: polygon(0 0, 100% 0, 100% 65%, 87% 65%, 87% 100%, 0 100%);
+}

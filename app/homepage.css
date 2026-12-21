@@ -1,0 +1,112 @@
+.homepage .noHero {
+  width: auto;
+  margin-left: 4vw;
+}
+.homepage .cards h3,
+.homepage .cards p,
+.homepage .columns small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+.homepage .columns small {
+  -webkit-line-clamp: 2;
+}
+.homepage .galleryShelf .cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.homepage .emptyTopic {
+  padding-block: 1rem 2rem;
+}
+.homepage .bannerSlot {
+  margin-block: 1.8vw;
+}
+.homepage .banner h2.long-banner {
+  font-size: 2.65vw;
+  letter-spacing: -0.05em;
+  -webkit-line-clamp: 2;
+  margin-block: 0.25vw;
+}
+.homepage .banner div {
+  flex: 1;
+  z-index: 1;
+}
+.homepage .bottom > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.homepage .calendar {
+  height: auto;
+  flex-direction: column;
+  gap: 1.2vw;
+  background-image:
+    linear-gradient(180deg, var(--red) 14%, #3c080572 70%, #1a0806de),
+    url("/calendar.webp");
+  background-size: cover;
+  background-position: center;
+}
+.homepage .calendar > span {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.homepage .calendar ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  width: 100%;
+}
+.homepage .calendar li {
+  display: flex;
+  align-items: baseline;
+  gap: 1vw;
+  padding: 0.45vw 0;
+  border-top: 1px solid #ffffff80;
+  font-size: 1.46vw;
+}
+.homepage .calendar li span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.homepage .calendar time {
+  margin: 0;
+  flex: 0 0 4vw;
+  white-space: nowrap;
+}
+.homepage .venue .cover {
+  height: 14vw;
+}
+.homepage .venue .cover img {
+  height: 100%;
+}
+@media (max-width: 760px) {
+  .homepage .galleryShelf .cards {
+    grid-template-columns: 1fr;
+  }
+  .homepage .calendar {
+    padding: 4vw;
+    min-height: 52vw;
+    gap: 6vw;
+  }
+  .homepage .calendar li {
+    font-size: 20px;
+    padding: 2vw 0;
+  }
+  .homepage .calendar time {
+    font-size: 16px;
+    flex-basis: 16vw;
+  }
+  .homepage .venue .cover {
+    height: 100%;
+  }
+  .homepage .banner h2.long-banner {
+    font-size: 8vw;
+    margin-block: 1vw;
+  }
+  .homepage .bannerSlot {
+    margin-block: 5vw;
+  }
+}

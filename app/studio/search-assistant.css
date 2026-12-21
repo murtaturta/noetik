@@ -1,0 +1,116 @@
+.studio .search-assistant {
+  overflow-wrap: anywhere;
+}
+.studio .search-assistant h3 {
+  margin-top: 22px;
+}
+.studio .search-assistant small {
+  display: block;
+  color: #645f57;
+  font: 500 13px/1.45 var(--body);
+}
+.studio .search-assistant .snippet-switch {
+  display: flex;
+  gap: 5px;
+}
+.studio .snippet-switch button[aria-pressed="true"] {
+  background: #262421;
+  color: white;
+}
+.studio .snippet {
+  padding: 18px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.studio .snippet strong,
+.studio .snippet span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.studio .snippet strong {
+  font: 500 20px/1.2 var(--body);
+  color: #193d9a;
+  margin: 5px 0;
+}
+.studio .snippet span {
+  color: #545353;
+  font-weight: 400;
+  -webkit-line-clamp: 3;
+}
+.studio .social-card {
+  background: #f6f5f1;
+}
+.studio .social-card img {
+  width: calc(100% + 36px);
+  aspect-ratio: 1.91;
+  object-fit: cover;
+  margin: -18px -18px 16px;
+}
+.studio .social-card strong {
+  color: inherit;
+  font-weight: 700;
+}
+.studio .search-assistant details {
+  margin: 20px 0;
+  padding: 15px 0;
+  border-block: 1px solid var(--line);
+}
+.studio .search-assistant details label {
+  margin-bottom: 4px;
+}
+.studio .search-assistant summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+.studio .topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 0 12px;
+}
+.studio .topic-grid label {
+  margin-bottom: 0;
+}
+.studio .tip-list {
+  background: #f6f5f1;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+.studio .tip-list > div,
+.studio .link-added {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  margin: 5px 0;
+}
+.studio .search-assistant svg {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.studio .link-pick {
+  justify-content: start;
+  padding: 10px;
+  width: 100%;
+  border: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.studio .link-added {
+  color: #25603b;
+}
+.studio .editbox a,
+.studio .proof .rich a {
+  display: inline;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: text;
+}
+.studio input[type="range"] {
+  padding: 0;
+  accent-color: var(--accent);
+}

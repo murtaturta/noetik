@@ -1,0 +1,82 @@
+.managerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+.managerGrid .panel {
+  margin-bottom: 18px;
+}
+.managerGrid summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.manager .shift {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.manager .shift label {
+  flex: 1;
+}
+.manager .lockedSlots {
+  padding: 12px;
+  background: #f6f5f1;
+}
+.manager .planPreview {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+.manager .planPreview h3 {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding: 13px 0 9px;
+}
+.manager .planTiles > div {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  font-size: 14px;
+}
+.manager .planTiles .cover {
+  height: 44px;
+  width: 64px;
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.manager .planTiles .cover img {
+  height: 100%;
+  width: 100%;
+}
+.manager input[type="range"] {
+  padding: 0;
+  accent-color: var(--accent);
+}
+@media (max-width: 950px) {
+  .managerGrid {
+    grid-template-columns: 1fr;
+  }
+  .manager .planPreview {
+    position: static;
+    max-height: none;
+  }
+}
+.manager .planTiles .cover {
+  position: relative;
+  isolation: isolate;
+}
+.manager .planTiles .grain::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: url(/ink.webp);
+  opacity: 0.4;
+  pointer-events: none;
+}

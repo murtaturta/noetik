@@ -1,0 +1,55 @@
+.story .credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  line-height: 1.4;
+}
+.story .credit small {
+  line-height: inherit;
+}
+.read-tags,
+.read-pages {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  font: 600 1.1rem var(--label);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin: 2rem 0;
+}
+.read-tags a,
+.read-pages a {
+  border: 1px solid;
+  padding: 0.5rem 1rem;
+  display: inline-block;
+}
+.read-tags a:hover,
+.read-pages a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.read-pages {
+  justify-content: center;
+  border-top: 1px solid;
+  padding-top: 1.5rem;
+  gap: 1.2rem;
+}
+.gig .event-name {
+  font: inherit;
+  text-transform: inherit;
+}
+.read-card {
+  min-width: 0;
+}
+.read-card img {
+  object-fit: cover;
+}
+.inside :focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+.inside .concert-date {
+  font: 600 clamp(20px, 2.3vw, 40px) var(--label);
+  color: var(--red);
+}
