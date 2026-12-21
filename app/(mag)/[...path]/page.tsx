@@ -1,6 +1,6 @@
 import Gallery from "../../gallery";
 import { notFound } from "next/navigation";
-import { clean, sections, info } from "../../stories";
+import { clean, sections, info, titleLang } from "../../stories";
 import { Search } from "../../site";
 import { ReadCount } from "../../consent";
 import { catalog } from "../../db";
@@ -147,7 +147,7 @@ function List({ items }: { items: Story[] }) {
               {s.sample ? "Demo · " : ""}
               {s.tag}
             </em>
-            <h2>{clean(s.title)}</h2>
+            <h2 lang={titleLang(s.title)}>{clean(s.title)}</h2>
             <p>{s.intro}</p>
             <small>
               {s.byline} · {dateLabel(s.date)}
@@ -214,7 +214,7 @@ export default async function Page(props: Props) {
                 {s.sample ? "Demo · " : ""}
                 {s.tag} ↗
               </a>
-              <h1>{title}</h1>
+              <h1 lang={titleLang(title)}>{title}</h1>
               <p>{s.intro}</p>
               <div className="credit">
                 <span>
@@ -326,7 +326,7 @@ export default async function Page(props: Props) {
               ? "All articles"
               : "Noetik"}
       </a>
-      <h1>{title}</h1>
+      <h1 lang={titleLang(title)}>{title}</h1>
       {section && items && <List items={items} />}
       {topic && items && <List items={items} />}
       {key === "columns" &&
@@ -373,7 +373,7 @@ export default async function Page(props: Props) {
                   alt={s.alt}
                   loading={n > 1 ? "lazy" : "eager"}
                 />
-                <h2>{clean(s.title)} ↗</h2>
+                <h2 lang={titleLang(s.title)}>{clean(s.title)} ↗</h2>
                 <small>
                   {s.sample ? "Demo · " : ""}
                   {s.credit}

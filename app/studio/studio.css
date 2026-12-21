@@ -81,6 +81,12 @@
   padding: 10px;
   max-width: 100%;
 }
+.studio select {
+  min-height: 44px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .studio input[type="checkbox"] {
   width: auto;
   display: inline;
@@ -344,7 +350,8 @@
   margin-bottom: 20px;
 }
 .work > form.panel,
-.work > section.panel {
+.work > section.panel,
+.work > .event {
   max-width: 720px;
 }
 .studio fieldset {

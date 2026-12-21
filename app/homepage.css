@@ -11,6 +11,10 @@
   -webkit-line-clamp: 3;
   overflow-wrap: anywhere;
 }
+.homepage .cards h3 {
+  line-height: 1.14;
+  padding-top: 0.16em;
+}
 .homepage .columns small {
   -webkit-line-clamp: 2;
 }

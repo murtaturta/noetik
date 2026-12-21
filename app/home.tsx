@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { clean, sections, urlFor } from "./stories";
+import { clean, sections, titleLang, urlFor } from "./stories";
 import { topics, type Slots, type Block } from "./placement";
 import "./homepage.css";
 
@@ -41,7 +41,7 @@ function Deck({ items, label }: { items: Story[]; label: string }) {
             <Cover s={s} />
             <strong>{s.tag}</strong>
           </div>
-          <h3>{clean(s.title)}</h3>
+          <h3 lang={titleLang(s.title)}>{clean(s.title)}</h3>
           <p>{s.intro}</p>
           <time>{dateLabel(s.date)}</time>
         </a>
@@ -105,7 +105,10 @@ export default function Home({ slots }: { slots: Slots }) {
               <Cover s={banner} />
               <div>
                 {banner.tag}
-                <h2 className={banner.title.length > 12 ? "long-banner" : ""}>
+                <h2
+                  lang={titleLang(banner.title)}
+                  className={banner.title.length > 12 ? "long-banner" : ""}
+                >
                   {clean(banner.title)}
                 </h2>
                 <p>{banner.intro}</p>
@@ -182,6 +185,7 @@ export default function Home({ slots }: { slots: Slots }) {
             <article aria-live="polite">
               <b>{hero.tag}</b>
               <h1
+                lang={titleLang(hero.title)}
                 className={
                   hero.slug === "alternative-romanticism" ? "" : "newtitle"
                 }
@@ -224,7 +228,7 @@ export default function Home({ slots }: { slots: Slots }) {
               <div>
                 <Cover s={venue} />
                 <div>
-                  <h3>
+                  <h3 lang={titleLang(venue.title)}>
                     <Lines value={venue.title} />
                   </h3>
                   <p>{venue.intro}</p>

@@ -10,6 +10,7 @@ export default function Gallery({
   credit: string;
 }) {
   const [index, setIndex] = useState(0);
+  const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const origin = useRef<[number, number] | null>(null);
   const active = photos[index];
@@ -56,6 +57,7 @@ export default function Gallery({
               }
               onClick={() => {
                 setIndex(i);
+                setOpen(true);
                 dialog.current?.showModal();
               }}
             >
@@ -82,6 +84,7 @@ export default function Gallery({
         className="viewer"
         ref={dialog}
         aria-label="Photo viewer"
+        onClose={() => setOpen(false)}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") move(1);
           if (e.key === "ArrowLeft") move(-1);
@@ -115,7 +118,9 @@ export default function Gallery({
                 move(dx < 0 ? 1 : -1);
             }}
           >
-            <img src={active?.image} alt={active?.alt} draggable={false} />
+            {open && active && (
+              <img src={active.image} alt={active.alt} draggable={false} />
+            )}
           </div>
           <div className="viewerBar">
             {photos.length > 1 && (

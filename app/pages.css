@@ -14,11 +14,18 @@ nav {
 .search {
   margin-left: 3vw;
 }
+header nav > a {
+  white-space: nowrap;
+}
 .sub {
   position: relative;
 }
 .sub button {
   padding: 1em 0;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
 }
 .dropdown {
   position: absolute;
@@ -477,8 +484,12 @@ footer .prefLink {
   cursor: pointer;
 }
 .consent {
+  position: fixed;
+  inset: 0;
   margin: auto;
   width: min(92vw, 510px);
+  max-height: 90dvh;
+  overflow: auto;
   background: #faf9f6;
   color: #191919;
   padding: 26px;
@@ -714,9 +725,4 @@ footer .footLinks {
 .story .credit time {
   white-space: nowrap;
 }
-footer .footLinks a[lang="tr"],
-header nav a[lang="tr"] {
-  text-transform: none;
-  font-family: var(--body);
-  font-weight: 700;
-}
+

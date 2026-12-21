@@ -80,6 +80,8 @@ const source = [
   },
 ];
 export const clean = (title: string) => title.replaceAll("|", " ");
+export const titleLang = (text: string) =>
+  /[ğĞşŞıİçÇöÖüÜ]/.test(text) ? "tr" : undefined;
 
 const details: [string, number, string, string, string][] = [
   [

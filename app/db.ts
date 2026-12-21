@@ -53,7 +53,8 @@ export function db() {
   const d = new DatabaseSync(
     testMode ? ".noetik/test42.sqlite" : ".noetik/editorial.sqlite",
   );
-  d.exec(`PRAGMA busy_timeout=5000;
+  d.exec(`PRAGMA journal_mode=WAL;
+ PRAGMA busy_timeout=5000;
  CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,password TEXT,email TEXT UNIQUE,name TEXT,role TEXT,bio TEXT DEFAULT '',avatar TEXT DEFAULT '',active INTEGER DEFAULT 1);
  CREATE TABLE IF NOT EXISTS invites(token TEXT PRIMARY KEY,email TEXT UNIQUE,role TEXT,expires INTEGER);
  CREATE TABLE IF NOT EXISTS concerts(id TEXT PRIMARY KEY,artist TEXT,venue TEXT,day TEXT);
